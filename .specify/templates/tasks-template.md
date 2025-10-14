@@ -59,12 +59,22 @@ description: "Task list template for feature implementation"
 
 Examples of foundational tasks (adjust based on your project):
 
-- [ ] T004 Setup database schema and migrations framework
-- [ ] T005 [P] Implement authentication/authorization framework
-- [ ] T006 [P] Setup API routing and middleware structure
-- [ ] T007 Create base models/entities that all stories depend on
-- [ ] T008 Configure error handling and logging infrastructure
-- [ ] T009 Setup environment configuration management
+**For React/TypeScript Frontend Projects**:
+- [ ] T004 Configure TypeScript with strict type checking (tsconfig.json)
+- [ ] T005 [P] Setup Tailwind CSS configuration (tailwind.config.ts)
+- [ ] T006 [P] Configure Vitest for testing with React Testing Library
+- [ ] T007 Create base component library structure (src/components/ui/)
+- [ ] T008 [P] Setup shared TypeScript types and interfaces (src/types/)
+- [ ] T009 [P] Configure ESLint and pre-commit hooks
+- [ ] T010 Create utility functions and hooks library (src/lib/, src/hooks/)
+
+**For Backend/API Projects** (if applicable):
+- [ ] T011 Setup database schema and migrations framework
+- [ ] T012 [P] Implement authentication/authorization framework
+- [ ] T013 [P] Setup API routing and middleware structure
+- [ ] T014 Create base models/entities that all stories depend on
+- [ ] T015 Configure error handling and logging infrastructure
+- [ ] T016 Setup environment configuration management
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 

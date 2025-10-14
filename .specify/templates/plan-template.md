@@ -31,7 +31,37 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+**React 19 & TypeScript Requirements**:
+- [ ] React 19 最新穩定版本已配置
+- [ ] 僅使用函數式元件 (Function Component)
+- [ ] 所有 props 具備完整 TypeScript 型別定義
+- [ ] 無 `any`、`Function`、`object` 型別使用
+- [ ] 無 class 元件與 UNSAFE_ 前綴生命週期函數
+
+**Vite 建置環境**:
+- [ ] Vite 最新版本已配置
+- [ ] 啟動時間目標 < 3 秒
+- [ ] Tree Shaking、ES Modules、Code Splitting 已啟用
+
+**TypeScript 標準**:
+- [ ] TypeScript 最新穩定版
+- [ ] 無 var、require 使用
+- [ ] 優先使用 const、箭頭函數、解構
+
+**測試規範** (STRONGLY RECOMMENDED):
+- [ ] Vitest 已配置
+- [ ] 測試覆蓋率目標 ≥ 80%
+- [ ] 測試檔案命名：`ComponentName.test.tsx` 或 `utils.spec.ts`
+
+**樣式標準**:
+- [ ] Tailwind CSS 已配置
+- [ ] 無內聯樣式 (`style={{...}}`)
+- [ ] 客製樣式於 `tailwind.config.ts` 擴充
+
+**文件與註解**:
+- [ ] 所有函數與元件具備繁體中文 JSDoc
+- [ ] 複雜邏輯具備行內註解
+- [ ] 程式碼命名使用英文 (camelCase/PascalCase/UPPER_SNAKE_CASE)
 
 ## Project Structure
 

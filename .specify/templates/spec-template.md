@@ -80,15 +80,30 @@
 <!--
   ACTION REQUIRED: The content in this section represents placeholders.
   Fill them out with the right functional requirements.
+
+  For React/TypeScript projects, ensure requirements specify:
+  - Component hierarchies and data flow patterns
+  - State management approach (Context, props drilling, external store)
+  - Props interfaces with complete TypeScript definitions
+  - Hooks usage for state and side effects
 -->
 
 ### Functional Requirements
 
 - **FR-001**: System MUST [specific capability, e.g., "allow users to create accounts"]
-- **FR-002**: System MUST [specific capability, e.g., "validate email addresses"]  
+- **FR-002**: System MUST [specific capability, e.g., "validate email addresses"]
 - **FR-003**: Users MUST be able to [key interaction, e.g., "reset their password"]
 - **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
 - **FR-005**: System MUST [behavior, e.g., "log all security events"]
+
+### React Component Requirements (if applicable)
+
+- **CR-001**: Component MUST be implemented as function component with TypeScript
+- **CR-002**: All props MUST have complete TypeScript interface definitions
+- **CR-003**: State management MUST use React Hooks (useState, useReducer, etc.)
+- **CR-004**: Side effects MUST be handled via useEffect or appropriate hooks
+- **CR-005**: Styling MUST use Tailwind CSS classes (no inline styles)
+- **CR-006**: Component MUST include comprehensive JSDoc documentation in 繁體中文
 
 *Example of marking unclear requirements:*
 

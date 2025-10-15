@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist-ssr/
+build/
+coverage/
+
+# Configuration files
+*.config.js
+*.config.ts
+vite.config.*
+vitest.config.*
+
+# Test snapshots
+**/__snapshots__/
+
+# Generated files
+*.min.js
+*.bundle.js
+
+# Temporary files
+*.tmp
+*.temp
+.cache/

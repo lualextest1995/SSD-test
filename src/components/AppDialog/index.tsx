@@ -1,12 +1,4 @@
 import {
-  AlertDialog,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
-import {
   Dialog,
   DialogContent,
   DialogDescription,
@@ -58,34 +50,24 @@ export default function AppDialog({
 }: DialogProps) {
   const showHeader = title || description;
 
-  const DialogComponent = dismissible ? Dialog : AlertDialog;
-  const DialogContentComponent = dismissible
-    ? DialogContent
-    : AlertDialogContent;
-  const DialogHeaderComponent = dismissible ? DialogHeader : AlertDialogHeader;
-  const DialogFooterComponent = dismissible ? DialogFooter : AlertDialogFooter;
-  const DialogTitleComponent = dismissible ? DialogTitle : AlertDialogTitle;
-  const DialogDescriptionComponent = dismissible
-    ? DialogDescription
-    : AlertDialogDescription;
-
   return (
-    <DialogComponent open={open} onOpenChange={onOpenChange}>
-      <DialogContentComponent
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent
         className={clsx("flex flex-col gap-0 p-0", SIZE_MAP[size])}
         style={{ maxHeight }}
+        onInteractOutside={(e) =>
+          dismissible ? undefined : e.preventDefault()
+        }
       >
         <div className="relative flex flex-col flex-1 min-h-0">
           {/* Header */}
           {showHeader && (
-            <DialogHeaderComponent className="shrink-0 border-b px-6 py-4 space-y-2 text-left">
-              {title && <DialogTitleComponent>{title}</DialogTitleComponent>}
-              {description && (
-                <DialogDescriptionComponent>
-                  {description}
-                </DialogDescriptionComponent>
-              )}
-            </DialogHeaderComponent>
+            <DialogHeader className="shrink-0 border-b px-6 py-4 space-y-2 text-left">
+              {title && <DialogTitle className="mb-0">{title}</DialogTitle>}
+              <DialogDescription className={description ? "" : "sr-only"}>
+                {description}
+              </DialogDescription>
+            </DialogHeader>
           )}
 
           {/* Body */}
@@ -93,15 +75,15 @@ export default function AppDialog({
 
           {/* Footer */}
           {footer && (
-            <DialogFooterComponent className="shrink-0 border-t px-6 py-4 flex-row items-center justify-end space-x-2">
+            <DialogFooter className="shrink-0 border-t px-6 py-4 flex-row items-center justify-end space-x-2">
               {footer}
-            </DialogFooterComponent>
+            </DialogFooter>
           )}
 
           {/* Loading Overlay */}
           {loading && <LoadingOverlay />}
         </div>
-      </DialogContentComponent>
-    </DialogComponent>
+      </DialogContent>
+    </Dialog>
   );
 }

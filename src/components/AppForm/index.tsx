@@ -1,8 +1,18 @@
 import z from "zod";
-import { useEffect, type ComponentProps } from "react";
+import {
+  useEffect,
+  useImperativeHandle,
+  forwardRef,
+  type ComponentProps,
+} from "react";
 import AppInput from "@/components/AppInput";
 import AppSelect from "@/components/AppSelect";
-import { useFormContext, useForm, FormProvider } from "react-hook-form";
+import {
+  useFormContext,
+  useForm,
+  FormProvider,
+  type Path,
+} from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 // 直接從你的元件提取 Option 類型
@@ -41,6 +51,14 @@ export type FieldConfig = TextInputConfig | SelectConfig;
 
 export type FormConfig = {
   fields: FieldConfig[];
+};
+
+// 表單實例的控制方法
+export type FormRef = {
+  submit: () => void;
+  reset: () => void;
+  getValues: () => Record<string, unknown>;
+  setValue: (name: string, value: unknown) => void;
 };
 
 export type FormProps<TValues extends Record<string, unknown>> = {
@@ -118,21 +136,44 @@ export function FormField({ config }: { config: FieldConfig }) {
   return null;
 }
 
-export function Form<TValues extends Record<string, unknown>>({
-  config,
-  schema,
-  values,
-  onChange,
-  onSubmit,
-  className,
-  children,
-}: FormProps<TValues>) {
-  const methods = useForm<TValues>({
+// 表單組件 - 支持泛型和 ref
+export const Form = forwardRef(function Form<
+  TValues extends Record<string, unknown>
+>(
+  {
+    config,
+    schema,
+    values,
+    onChange,
+    onSubmit,
+    className,
+    children,
+  }: FormProps<TValues>,
+  ref: React.Ref<FormRef>
+) {
+  const methods = useForm({
     // @ts-expect-error - Zod v4 compatibility issue with zodResolver types
     resolver: zodResolver(schema),
     values,
     mode: "onChange",
   });
+
+  // 暴露表單控制方法給父組件
+  useImperativeHandle(
+    ref,
+    () => ({
+      submit: () => {
+        methods.handleSubmit((data) => onSubmit(data as TValues))();
+      },
+      reset: () => methods.reset(),
+      getValues: () => methods.getValues(),
+      setValue: (name: string, value: unknown) => {
+        // 使用 Path<TValues> 來確保類型安全
+        methods.setValue(name as Path<TValues>, value as never);
+      },
+    }),
+    [methods, onSubmit]
+  );
 
   // 監聽表單變化，同步到外部
   useEffect(() => {
@@ -145,9 +186,7 @@ export function Form<TValues extends Record<string, unknown>>({
   return (
     <FormProvider {...methods}>
       <form
-        onSubmit={methods.handleSubmit((data) =>
-          onSubmit(data as unknown as TValues)
-        )}
+        onSubmit={methods.handleSubmit((data) => onSubmit(data as TValues))}
         className={className}
       >
         {config.fields.map((fieldConfig) => (
@@ -159,7 +198,9 @@ export function Form<TValues extends Record<string, unknown>>({
       </form>
     </FormProvider>
   );
-}
+}) as <TValues extends Record<string, unknown>>(
+  props: FormProps<TValues> & { ref?: React.Ref<FormRef> }
+) => React.ReactElement;
 
 // ============================================
 // AppForm Constants - 共用常數和類型定義

@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import {
   Dialog,
   DialogContent,
@@ -6,7 +7,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import clsx from "clsx";
 
 interface DialogProps {
   open: boolean;
@@ -71,7 +71,7 @@ export default function AppDialog({
           )}
 
           {/* Body */}
-          <div className="flex-1 overflow-y-auto">{children}</div>
+          <div className="flex-1 overflow-y-auto scrollbar">{children}</div>
 
           {/* Footer */}
           {footer && (
